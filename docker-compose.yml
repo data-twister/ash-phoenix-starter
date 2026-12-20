@@ -13,7 +13,7 @@ services:
       - ./.postgres:/var/lib/postgresql/data
   minio:
     container_name: ash_phoenix_starter_web-minio
-    image: minio/minio:latest
+    image: pgsty/minio:latest
     entrypoint: sh
     command: -c 'mkdir -p /data/ash_phoenix_starter_web && /usr/bin/minio server /data --console-address ":9001"'
     hostname: minio
