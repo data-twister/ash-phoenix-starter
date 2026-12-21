@@ -174,6 +174,11 @@
       <excludeFolder url="file://$MODULE_DIR$/_build/dev/lib/sleeplocks" />
       <excludeFolder url="file://$MODULE_DIR$/_build/dev/lib/tussle" />
       <excludeFolder url="file://$MODULE_DIR$/_build/dev/lib/unsafe" />
+      <excludeFolder url="file://$MODULE_DIR$/_build/dev/lib/json_codec" />
+      <excludeFolder url="file://$MODULE_DIR$/_build/dev/lib/json_spec" />
+      <excludeFolder url="file://$MODULE_DIR$/_build/dev/lib/localize" />
+      <excludeFolder url="file://$MODULE_DIR$/_build/dev/lib/localize_sql" />
+      <excludeFolder url="file://$MODULE_DIR$/_build/dev/lib/nebulex_local" />
     </content>
     <orderEntry type="sourceFolder" forTests="false" />
     <orderEntry type="library" name="open_api_spex" level="project" />
@@ -497,5 +502,14 @@
     <orderEntry type="library" name="sleeplocks" level="project" />
     <orderEntry type="library" name="unsafe" level="project" />
     <orderEntry type="library" name="local_cluster" level="project" />
+    <orderEntry type="library" name="nebulex_local" level="project" />
+    <orderEntry type="library" name="makeup_sql" level="project" />
+    <orderEntry type="library" name="benchee_json" level="project" />
+    <orderEntry type="library" name="phoenix_test" level="project" />
+    <orderEntry type="library" name="roadrunner_plug" level="project" />
+    <orderEntry type="library" name="json_codec" level="project" />
+    <orderEntry type="library" name="json_spec" level="project" />
+    <orderEntry type="library" name="spectral" level="project" />
+    <orderEntry type="library" name="jsv" level="project" />
   </component>
 </module>

@@ -53,7 +53,9 @@ defmodule Mix.Tasks.AshPhoenixStarter.Version do
         bump_and_commit(level, Keyword.get(opts, :tag, false))
 
       _ ->
-        Mix.raise("Usage: mix ash_phoenix_starter.version [patch | minor | major] [--tag] [--force]")
+        Mix.raise(
+          "Usage: mix ash_phoenix_starter.version [patch | minor | major] [--tag] [--force]"
+        )
     end
   end
 

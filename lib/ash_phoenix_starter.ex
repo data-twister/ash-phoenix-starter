@@ -18,6 +18,7 @@ defmodule AshPhoenixStarter do
     |> Atom.to_string()
     |> Macro.camelize()
   end
+
   def description, do: @description
   def version, do: @version
   def source_url, do: @source_url

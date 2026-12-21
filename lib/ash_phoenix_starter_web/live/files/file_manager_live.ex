@@ -59,8 +59,7 @@ defmodule AshPhoenixStarterWeb.Files.FileManagerLive do
               class="progress progress-primary w-full"
               value={@upload_progress}
               max="100"
-            >
-            </progress>
+            ></progress>
           </div>
         <% end %>
 

@@ -86,18 +86,19 @@ defmodule AshPhoenixStarterWeb.Components.FileManagerComponent do
   def handle_event("save_uploads", _params, socket) do
     organization_id = socket.assigns.organization_id
 
-    results = consume_uploaded_entries(socket, :file, fn %{path: path}, entry ->
-      file = %{
-        path: path,
-        file_name: entry.client_name,
-        content_type: entry.client_type
-      }
+    results =
+      consume_uploaded_entries(socket, :file, fn %{path: path}, entry ->
+        file = %{
+          path: path,
+          file_name: entry.client_name,
+          content_type: entry.client_type
+        }
 
-      case AshPhoenixStarter.Core.FileAsset.upload(file, %{organization_id: organization_id}) do
-        {:ok, asset} -> {:ok, asset}
-        {:error, reason} -> {:postpone, reason}
-      end
-    end)
+        case AshPhoenixStarter.Core.FileAsset.upload(file, %{organization_id: organization_id}) do
+          {:ok, asset} -> {:ok, asset}
+          {:error, reason} -> {:postpone, reason}
+        end
+      end)
 
     {successes, errors} =
       Enum.split_with(results, fn

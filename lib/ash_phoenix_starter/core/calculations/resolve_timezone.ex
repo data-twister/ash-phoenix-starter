@@ -78,12 +78,13 @@ defmodule AshPhoenixStarter.Core.Calculations.ResolveTimezone do
       "[Timezone Resolution] Local engines missed/unavailable. Querying external API for {lat: #{lat}, lon: #{lon}}"
     )
 
-    case Req.get(@timeapi_url,
-        Keyword.merge(
-          [query: [latitude: lat, longitude: lon], retry: false, receive_timeout: 2_000],
-          req_options()
-        )
-      ) do
+    case Req.get(
+           @timeapi_url,
+           Keyword.merge(
+             [query: [latitude: lat, longitude: lon], retry: false, receive_timeout: 2_000],
+             req_options()
+           )
+         ) do
       {:ok, %Req.Response{status: 200, body: %{"timeZone" => tz_string}}} ->
         tz_string
 
@@ -107,7 +108,6 @@ defmodule AshPhoenixStarter.Core.Calculations.ResolveTimezone do
   defp round_coord(val) when is_integer(val), do: val / 1.0
 
   defp req_options do
-  Application.get_env(:ash_phoenix_starter, :timezone_req_options, [])
-end
-
+    Application.get_env(:ash_phoenix_starter, :timezone_req_options, [])
+  end
 end

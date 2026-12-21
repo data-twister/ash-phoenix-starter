@@ -1,7 +1,7 @@
 defmodule AshPhoenixStarter.MixProject do
   use Mix.Project
 
-     @version (case File.read("VERSION") do
+  @version (case File.read("VERSION") do
               {:ok, content} ->
                 case String.trim(content) do
                   "" -> "0.1.0"
@@ -10,7 +10,7 @@ defmodule AshPhoenixStarter.MixProject do
 
               {:error, _} ->
                 "0.1.0"
-            end) 
+            end)
 
   def project do
     [
@@ -137,7 +137,7 @@ defmodule AshPhoenixStarter.MixProject do
       {:altcha, github: "data-twister/altcha-lib-ex", branch: "ash"},
       {:ex_aws, "~> 2.5"},
       {:ex_aws_s3, "~> 2.5"},
-      {:tussle, "~> 0.4.0"},
+      {:tussle, "~> 0.4.0"}
       # {:tz_world, "~> 2.5"},
       # {:geotz, github: "data-twister/geotz"},
       # {:geolixir, "~> 0.1.4"},
@@ -172,7 +172,7 @@ defmodule AshPhoenixStarter.MixProject do
     ]
   end
 
-   defp docs do
+  defp docs do
     [
       main: "readme",
       extras: [

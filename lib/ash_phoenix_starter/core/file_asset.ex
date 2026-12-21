@@ -1,5 +1,4 @@
 defmodule AshPhoenixStarter.Core.FileAsset do
-  defmodule AshPhoenixStarter.Core.FileAsset do
   @moduledoc """
   Manages uploaded file assets and their backing storage objects across
   per-tenant S3-compatible providers (AWS S3, Cloudflare R2, DigitalOcean Spaces, MinIO)
@@ -234,7 +233,7 @@ defmodule AshPhoenixStarter.Core.FileAsset do
     end
   end
 
-  defp delete_remote_files(%__MODULE__{file_url: file_url, organization_id: org_id}) do
+  defp delete_remote_files(%{file_url: file_url, organization_id: org_id}) do
     object_key = extract_object_key(file_url, org_id)
     scope = %{organization_id: org_id}
 
@@ -264,7 +263,7 @@ defmodule AshPhoenixStarter.Core.FileAsset do
     end
   end
 
-  defp derive_thumb_url(%__MODULE__{file_url: file_url}) do
+  defp derive_thumb_url(%{file_url: file_url}) do
     if tus_upload?(file_url) do
       file_url
     else

@@ -176,7 +176,7 @@ defmodule AshPhoenixStarter.Settings.Manager do
   defp infer_type(val) when is_list(val), do: "list"
   defp infer_type(_), do: "string"
 
-    # ============================================================================
+  # ============================================================================
   # DELETE & CACHE EVICTION
   # ============================================================================
 
@@ -234,5 +234,4 @@ defmodule AshPhoenixStarter.Settings.Manager do
   defp normalize_destroy_result(:ok), do: :ok
   defp normalize_destroy_result({:ok, _}), do: :ok
   defp normalize_destroy_result(error), do: error
-
 end

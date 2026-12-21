@@ -8,5 +8,5 @@ defmodule AshPhoenixStarter.Cache.AppSettings do
     :ash_phoenix_starter
     |> Application.get_env(:global_cache_config, [])
     |> Keyword.get(:global_ttl, :timer.minutes(60))
-  end    
+  end
 end

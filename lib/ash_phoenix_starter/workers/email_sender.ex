@@ -5,7 +5,7 @@ defmodule AshPhoenixStarter.Workers.EmailSender do
 
   alias AshPhoenixStarter.Accounts.ObanActorPersister
 
-    @doc """
+  @doc """
   Helper to build a new EmailSender job while serializing the actor.
 
   ## Example
@@ -23,7 +23,9 @@ defmodule AshPhoenixStarter.Workers.EmailSender do
   @impl Oban.Worker
   def perform(job) do
     domain = AshPhoenixStarterWeb.Endpoint.host()
-    app_name = Application.get_env(:ash_phoenix_starter, :product_name, AshPhoenixStarter.app_name())
+
+    app_name =
+      Application.get_env(:ash_phoenix_starter, :product_name, AshPhoenixStarter.app_name())
 
     params = job.args["params"]
 

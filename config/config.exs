@@ -6,6 +6,7 @@
 
 # General application configuration
 import Config
+config :ash, default_string_length_count: :codepoints
 
 config :ash_phoenix_starter, product_name: "AshPhoenixStarter"
 
@@ -197,7 +198,7 @@ config :tussle, AshPhoenixStarterWeb.TusController,
   expiration_period: 3600,
   max_size: 500 * 1024 * 1024
 
-  config :ash_phoenix_starter,
+config :ash_phoenix_starter,
   font_dir: "assets/fonts",
   font_url_prefix: "../fonts",
   font_css_path: "assets/css/fonts.css",
@@ -238,7 +239,6 @@ config :tussle, AshPhoenixStarterWeb.TusController,
       filename: "roboto-700-italic.woff2"
     }
   ]
-
 
 # Import environment specific config. This must remain at the bottom
 # of this file so it overrides the configuration defined above.

@@ -38,7 +38,10 @@ defmodule AshPhoenixStarterWeb.DashboardLive do
 
     # Tenant-scoped regional metrics for the active country
     live_metrics =
-      case Product.get_live_metrics_for_country(active_country, tenant: tenant, actor: current_user) do
+      case Product.get_live_metrics_for_country(active_country,
+             tenant: tenant,
+             actor: current_user
+           ) do
         {:ok, metrics} -> metrics
         _ -> %{}
       end
@@ -281,7 +284,6 @@ defmodule AshPhoenixStarterWeb.DashboardLive do
     end)
   end
 
-
   defp apply_overlap_offsets(pins) do
     pins
     |> Enum.group_by(fn pin -> {Float.round(pin.lat, 5), Float.round(pin.lng, 5)} end)
@@ -302,12 +304,12 @@ defmodule AshPhoenixStarterWeb.DashboardLive do
             pin
             | lat: pin.lat + radius * :math.sin(angle),
               lng: pin.lng + radius * :math.cos(angle)
-}
-end)
-end)
-end
-end
-# If you'd like to add **clickable `/products?vendor_id=...` or `/products?merchant_id=...` links inside the map pin popups**, let me know and I can add `id` to `extract_pins/2` and the popup HTML!
+          }
+        end)
+    end)
+  end
+
+  # If you'd like to add **clickable `/products?vendor_id=...` or `/products?merchant_id=...` links inside the map pin popups**, let me know and I can add `id` to `extract_pins/2` and the popup HTML!
 
   # ===========================================================================
   # TENANT-SCOPED VIEW (NON-SUPER USER)
@@ -319,7 +321,8 @@ end
         <div>
           <h1 class="text-3xl font-bold">Domain Overview</h1>
           <p class="text-sm text-base-content/70 mt-1">
-            Scoped to organization domain: <span class="font-mono font-semibold">{@tenant_domain}</span>
+            Scoped to organization domain:
+            <span class="font-mono font-semibold">{@tenant_domain}</span>
           </p>
         </div>
 
@@ -379,11 +382,11 @@ end
       <!-- Regional Breakdown & Map -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start mb-6">
         <div class="space-y-4">
-                        <AshPhoenixStarterWeb.Map.map
-                initial_geojson={@map_data}
-                pins={@map_pins}
-                height="420px"
-              />
+          <AshPhoenixStarterWeb.Map.map
+            initial_geojson={@map_data}
+            pins={@map_pins}
+            height="420px"
+          />
 
           <div class="card border border-primary bg-base-100 shadow-sm rounded-xl">
             <div class="card-body p-5">
@@ -412,7 +415,8 @@ end
                     <span class="font-mono">{qty} units</span>
                   </div>
                   <div class="w-full bg-base-200 rounded-full h-2.5 overflow-hidden">
-                    <% pct = if @total_stock > 0, do: Float.round(qty / @total_stock * 100, 1), else: 0 %>
+                    <% pct =
+                      if @total_stock > 0, do: Float.round(qty / @total_stock * 100, 1), else: 0 %>
                     <div class="bg-primary h-2.5 rounded-full" style={"width: #{pct}%"}></div>
                   </div>
                 </div>
@@ -430,7 +434,7 @@ end
     """
   end
 
-   # ===========================================================================
+  # ===========================================================================
   # GLOBAL PLATFORM VIEW (SUPER USER)
   # ===========================================================================
   def super_user(assigns) do
@@ -548,6 +552,4 @@ end
     </Layouts.app>
     """
   end
-
-
 end

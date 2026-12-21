@@ -280,14 +280,6 @@ Save Global Settings
 """
 end
 
-============================================================================
-
-
-EVENTS
-
-
-============================================================================
-
 @impl true
 def handle_event("switch_tab", %{"tab" => "storage"}, socket) do
 {:noreply, assign(socket, :active_tab, :storage)}
@@ -334,14 +326,6 @@ socket
 {:noreply, put_flash(socket, :error, "Failed to save global settings: #{inspect(reason)}")}
 end
 end
-
-============================================================================
-
-
-PERSISTENCE & LOADING HELPERS
-
-
-============================================================================
 
 defp load_storage_settings(nil), do: %{}
 defp load_storage_settings(org_id) do
@@ -418,22 +402,6 @@ end
 end)
 end
 
-============================================================================
-
-
-UTILITIES
-
-
-============================================================================
-
-
-Setting & TenantConfiguration require non-nil :value strings (allow_nil?: false),
-
-
-so blank inputs are normalized to a single space or non-empty sentinel if needed,
-
-
-or stored as "-" / trimmed string. Using String.trim/1 keeps valid strings clean.
 
 defp clean_string(nil), do: " "
 defp clean_string(val) when is_binary(val) do
